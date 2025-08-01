@@ -1,0 +1,39 @@
+---
+- hosts: llm
+  become: true
+  tasks:
+    - package:
+        name:
+          - podman
+          - python3
+        state: present
+    - containers.podman.podman_image:
+        name: ghcr.io/project/vllm:latest
+    - containers.podman.podman_container:
+        name: vllm
+        image: ghcr.io/project/vllm:latest
+        network: host
+        restart_policy: always
+    - containers.podman.podman_image:
+        name: ghcr.io/project/gateway:latest
+    - containers.podman.podman_container:
+        name: gateway
+        image: ghcr.io/project/gateway:latest
+        network: host
+        restart_policy: always
+    - containers.podman.podman_image:
+        name: prom/prometheus:latest
+    - containers.podman.podman_container:
+        name: prometheus
+        image: prom/prometheus:latest
+        volumes:
+          - /opt/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:Z
+        network: host
+        restart_policy: always
+    - containers.podman.podman_image:
+        name: nvidia/dcgm-exporter:3.3.5
+    - containers.podman.podman_container:
+        name: dcgm
+        image: nvidia/dcgm-exporter:3.3.5
+        network: host
+        restart_policy: always

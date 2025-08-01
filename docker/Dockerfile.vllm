@@ -1,0 +1,4 @@
+FROM python:3.10
+RUN pip install vllm==0.4.2
+EXPOSE 8000
+ENTRYPOINT ["vllm-server","--model","facebook/llama-3-8b","--port","8000","--tensor-parallel-size","1"]

@@ -1,0 +1,16 @@
+syntax = "proto3";
+package inference;
+
+service Infer {
+  rpc Generate (GenerateRequest) returns (stream Token);
+}
+
+message GenerateRequest {
+  string prompt = 1;
+  uint32 max_tokens = 2;
+}
+
+message Token {
+  string text = 1;
+  uint32 id = 2;
+}
